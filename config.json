@@ -1,0 +1,67 @@
+{
+  "substation": {
+    "name": "PS_750_330",
+    "scheme_HV": "quadrangle",
+    "scheme_LV": "two_bus"
+  },
+
+  "busbars": [
+    {"name": "HV_bus_1", "voltage": 750},
+    {"name": "HV_bus_2", "voltage": 750},
+
+    {"name": "LV_bus_1", "voltage": 330},
+    {"name": "LV_bus_2", "voltage": 330}
+  ],
+
+   "lines": [
+    {"name": "Line_HV_1"},
+    {"name": "Line_HV_2"},
+    {"name": "Line_LV_1", "bus": "LV_bus_1"}
+  ],
+
+  "transformers": [
+    {
+      "name": "T1",
+      "hv_bus": "HV_bus_1",
+      "lv_bus": "LV_bus_1"
+    },
+    {
+      "name": "T2",
+      "hv_bus": "HV_bus_2",
+      "lv_bus": "LV_bus_2"
+    }
+  ],
+
+ "breakers": [
+
+    {"name": "QF1", "connects": ["HV_bus_1", "Line_HV_1"]},
+    {"name": "QF3", "connects": ["Line_HV_1", "HV_bus_2"]},
+
+    {"name": "QF2", "connects": ["HV_bus_1", "Line_HV_2"]},
+    {"name": "QF4", "connects": ["Line_HV_2", "HV_bus_2"]},
+
+    {"name": "QF_T1_LV", "connects": ["T1", "LV_bus_1"]},
+    {"name": "QF_T2_LV", "connects": ["T2", "LV_bus_2"]},
+
+    {"name": "QF_L3", "connects": ["Line_LV_1", "LV_bus_1"]},
+
+    {"name": "QF_LV", "connects": ["LV_bus_1", "LV_bus_2"]}
+
+  ],
+
+
+ "protection": {
+
+  "main_protection": {
+    "setpoint": 35000,
+    "fail_probability": 10
+  },
+
+  "reserve_protection": {
+    "setpoint": 20000,
+    "delay": 200,
+    "fail_probability": 10
+  }
+
+ }
+}
